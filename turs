@@ -1,0 +1,25 @@
+from moviepy.editor import VideoFileClip, TextClip, CompositeVideoClip, vfx
+
+# Load video
+video = VideoFileClip("/mnt/data/Cod.mp4")
+
+# Trim to first 30 seconds (or full length if shorter)
+trimmed = video.subclip(0, min(30, video.duration))
+
+# Add slight zoom for energy
+trimmed = trimmed.fx(vfx.resize, 1.03)
+
+# Text intro (first 3 seconds)
+text = TextClip(
+    "JAIDEN COD",
+    fontsize=70,
+    color="white",
+    font="DejaVu-Sans-Bold"
+).set_duration(3).set_position("center").fx(vfx.fadein, 0.5).fx(vfx.fadeout, 0.5)
+
+final = CompositeVideoClip([trimmed, text])
+
+output = "/mnt/data/Cod_30sec_Edit.mp4"
+final.write_videofile(output, codec="libx264", audio_codec="aac")
+
+output
